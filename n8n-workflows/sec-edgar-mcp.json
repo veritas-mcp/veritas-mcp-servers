@@ -1,0 +1,131 @@
+{
+  "name": "Veritas MCP — Daily SEC Form D Startup Funding & Insider Form 4 Watch",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "b3-schedule-trigger",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/veritas-mcp~sec-edgar-mcp/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.APIFY_TOKEN}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"action\": \"scan_form_d_funding\",\n  \"keyword\": \"artificial intelligence\",\n  \"excludePooledFunds\": true,\n  \"minOfferingUsd\": 1000000,\n  \"limit\": 10,\n  \"onlyNewItems\": true,\n  \"stateKey\": \"n8n-sec-form-d-daily\"\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "b3-apify-http",
+      "name": "Run Veritas Apify Actor (HTTP Request)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "b3-cond-entity",
+              "leftValue": "={{$json.entityName || $json.accessionNumber}}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "b3-filter-new",
+      "name": "Filter New Items",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all().map((i) => i.json);\nconst lines = items.map((r, idx) => `${idx + 1}. **${r.entityName || 'Issuer'}** (${r.state || 'US'}) — Offering: $${Number(r.totalOfferingAmountUsd || 0).toLocaleString()} | Sold: $${Number(r.totalAmountSoldUsd || 0).toLocaleString()} | ${r.filingUrl || ''}`);\nreturn [{ json: { count: items.length, text: `New SEC Form D Funding Filings (${items.length}):\\n\\n` + lines.join('\\n'), filings: items } }];"
+      },
+      "id": "b3-format-digest",
+      "name": "Format Alert Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1000, 300]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run Veritas Apify Actor (HTTP Request)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Veritas Apify Actor (HTTP Request)": {
+      "main": [
+        [
+          {
+            "node": "Filter New Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter New Items": {
+      "main": [
+        [
+          {
+            "node": "Format Alert Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "tags": ["apify", "veritas-mcp", "sec-edgar", "form-d"]
+}

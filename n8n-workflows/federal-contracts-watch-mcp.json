@@ -1,0 +1,131 @@
+{
+  "name": "Veritas MCP — Daily US Federal Contracts, Grants & Register Delta Watch",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "b4-schedule-trigger",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/veritas-mcp~federal-contracts-watch-mcp/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.APIFY_TOKEN}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"action\": \"watch_all_federal_feeds\",\n  \"keyword\": \"cybersecurity\",\n  \"sources\": [\"usaspending\", \"grants\", \"federal_register\"],\n  \"daysBack\": 14,\n  \"limitPerSource\": 10,\n  \"onlyNewItems\": true,\n  \"stateKey\": \"n8n-federal-contracts-daily\"\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "b4-apify-http",
+      "name": "Run Veritas Apify Actor (HTTP Request)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "b4-cond-notice-id",
+              "leftValue": "={{$json.noticeId || $json.sourceUrl}}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "b4-filter-new",
+      "name": "Filter New Items",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all().map((i) => i.json);\nconst lines = items.map((r, idx) => `${idx + 1}. [${r.recordType}] **${r.noticeId || 'N/A'}** (${r.agency || 'Federal'}) — ${r.dollarFloorUsd != null ? '$' + Number(r.dollarFloorUsd).toLocaleString() : 'N/A'} | Due: ${r.dueDate || '—'} | ${r.title || ''} | ${r.sourceUrl || ''}`);\nreturn [{ json: { count: items.length, text: `New US Federal Contracts, Grants & Notices (${items.length}):\\n\\n` + lines.join('\\n'), records: items } }];"
+      },
+      "id": "b4-format-digest",
+      "name": "Format GovCon Alert Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1000, 300]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run Veritas Apify Actor (HTTP Request)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Veritas Apify Actor (HTTP Request)": {
+      "main": [
+        [
+          {
+            "node": "Filter New Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter New Items": {
+      "main": [
+        [
+          {
+            "node": "Format GovCon Alert Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "tags": ["apify", "veritas-mcp", "govcon", "usaspending", "grants-gov", "federal-register"]
+}

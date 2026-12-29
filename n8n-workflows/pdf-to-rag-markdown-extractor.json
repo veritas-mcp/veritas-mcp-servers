@@ -1,0 +1,131 @@
+{
+  "name": "Veritas MCP — PDF URLs to Vector-Ready RAG Chunks (n8n Delta Pipeline)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "b5-schedule-trigger",
+      "name": "Daily Sync Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/veritas-mcp~pdf-to-rag-markdown-extractor/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.APIFY_TOKEN}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"action\": \"chunk_pdf_for_rag\",\n  \"urls\": [\"https://arxiv.org/pdf/1706.03762\"],\n  \"columnMode\": \"auto\",\n  \"stripHeadersFooters\": true,\n  \"reconstructTables\": true,\n  \"chunkSizeTokens\": 512,\n  \"overlapTokens\": 64,\n  \"onlyNewItems\": true,\n  \"stateKey\": \"n8n-kb-pdf-rag-sync\"\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "b5-apify-http",
+      "name": "Run Veritas PDF-to-RAG Actor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "b5-cond-text",
+              "leftValue": "={{$json.text}}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "b5-filter-chunks",
+      "name": "Filter Non-Empty Chunks",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all().map((i) => i.json);\nreturn items.map((c) => ({\n  json: {\n    id: c.chunkId || c.contentHash,\n    text: c.text,\n    metadata: {\n      sourceUrl: c.sourceUrl,\n      documentTitle: c.documentTitle,\n      headingPath: c.headingPath || [],\n      pageStart: c.pageStart,\n      pageEnd: c.pageEnd,\n      estimatedTokens: c.estimatedTokens,\n      hasTable: Boolean(c.hasTable),\n      contentHash: c.contentHash,\n    },\n  },\n}));"
+      },
+      "id": "b5-format-upsert",
+      "name": "Format for Pinecone / Qdrant / pgvector",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1000, 300]
+    }
+  ],
+  "connections": {
+    "Daily Sync Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run Veritas PDF-to-RAG Actor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Veritas PDF-to-RAG Actor": {
+      "main": [
+        [
+          {
+            "node": "Filter Non-Empty Chunks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Non-Empty Chunks": {
+      "main": [
+        [
+          {
+            "node": "Format for Pinecone / Qdrant / pgvector",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "tags": ["apify", "veritas-mcp", "pdf", "rag", "markdown", "tables", "pinecone", "qdrant"]
+}

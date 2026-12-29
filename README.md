@@ -1,0 +1,73 @@
+# Veritas MCP — Zero-Proxy Cloud MCP Servers & B2B APIs
+
+Five deterministic, `256 MB` pure-HTTPS **Model Context Protocol (MCP) servers, REST APIs, and `n8n` automation pipelines** hosted on Apify Cloud (`veritas-mcp`).
+
+- **Zero residential proxies / zero headless browser bloat** — every server uses official public APIs or coordinate-level deterministic parsing on port 443.
+- **Pay-Per-Event transparency** — try all 5 servers free with Apify's **`$5.00/mo` Free Tier credit** (250+ entry calls/month at `$0.02/call`).
+- **Two instant connection modes** — 1-Click OAuth via Apify's hosted MCP gateway (`mcp.apify.com`) or direct Streamable-HTTP Standby endpoint (`*.apify.actor/mcp`).
+
+---
+
+## Hosted Server Catalog
+
+| Server | Best For | Entry Event | 1-Click OAuth URL (`mcp.apify.com`) | Direct Standby MCP | Apify Store |
+|---|---|---|---|---|---|
+| **Academic Literature MCP** (`academic-literature-mcp`) | PubMed, Crossref & arXiv search, dedup, BibTeX/RIS/APA 7th citations & evidence matrices | `$0.02` | `https://mcp.apify.com?tools=veritas-mcp/academic-literature-mcp` | `https://veritas-mcp--academic-literature-mcp.apify.actor/mcp` | [Open Store](https://apify.com/veritas-mcp/academic-literature-mcp) |
+| **SEO & DMARC/SPF Audit MCP** (`seo-deliverability-audit-mcp`) | XML/gzip sitemaps, bulk URL status, RDAP expiry, DNSSEC & MX/SPF/DMARC/DKIM/BIMI checks | `$0.02` | `https://mcp.apify.com?tools=veritas-mcp/seo-deliverability-audit-mcp` | `https://veritas-mcp--seo-deliverability-audit-mcp.apify.actor/mcp` | [Open Store](https://apify.com/veritas-mcp/seo-deliverability-audit-mcp) |
+| **SEC EDGAR MCP** (`sec-edgar-mcp`) | 10-K/10-Q/8-K filings, normalized XBRL financials, Form 4 insider trades & Form D funding leads | `$0.03` | `https://mcp.apify.com?tools=veritas-mcp/sec-edgar-mcp` | `https://veritas-mcp--sec-edgar-mcp.apify.actor/mcp` | [Open Store](https://apify.com/veritas-mcp/sec-edgar-mcp) |
+| **Federal Contracts & Grants.gov MCP** (`federal-contracts-watch-mcp`) | Daily delta monitor across USAspending.gov, Grants.gov & Federal Register notices | `$0.02` | `https://mcp.apify.com?tools=veritas-mcp/federal-contracts-watch-mcp` | `https://veritas-mcp--federal-contracts-watch-mcp.apify.actor/mcp` | [Open Store](https://apify.com/veritas-mcp/federal-contracts-watch-mcp) |
+| **PDF to Markdown, Table & RAG MCP** (`pdf-to-rag-markdown-extractor`) | Multi-column PDF layout, table reconstruction & token-budget RAG chunks (JSONL) | `$0.02` | `https://mcp.apify.com?tools=veritas-mcp/pdf-to-rag-markdown-extractor` | `https://veritas-mcp--pdf-to-rag-markdown-extractor.apify.actor/mcp` | [Open Store](https://apify.com/veritas-mcp/pdf-to-rag-markdown-extractor) |
+
+---
+
+## Quick Setup (Claude Code, Cursor, Claude Desktop & Windsurf)
+
+### Option A — Hosted Apify OAuth Gateway (No API Key Copy-Paste)
+
+Use any single server (or combine all 5 into one endpoint):
+
+```json
+{
+  "mcpServers": {
+    "veritas-all": {
+      "url": "https://mcp.apify.com?tools=veritas-mcp/academic-literature-mcp,veritas-mcp/seo-deliverability-audit-mcp,veritas-mcp/sec-edgar-mcp,veritas-mcp/federal-contracts-watch-mcp,veritas-mcp/pdf-to-rag-markdown-extractor"
+    }
+  }
+}
+```
+
+### Option B — Direct Streamable-HTTP Standby Endpoint (Bearer Token)
+
+```json
+{
+  "mcpServers": {
+    "sec-edgar": {
+      "url": "https://veritas-mcp--sec-edgar-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}
+```
+
+*(Replace `sec-edgar` and the URL with any server from the table above. Get a free token with `$5.00/mo` credits in Apify Console → `Settings` → `API & Integrations`.)*
+
+---
+
+## Ready-to-Import `n8n` Workflows
+
+See [`n8n-workflows/`](./n8n-workflows/README.md) for 5 pre-built scheduled/delta-watch `n8n` JSON templates (using `onlyNewItems` state deduplication so scheduled runs never re-process old records).
+
+---
+
+## Official MCP Registry Manifests
+
+See `registry/<server-name>/server.json` for `2025-12-11` schema-compliant manifests pointing directly to each live Streamable-HTTP Standby `/mcp` endpoint.
+
+---
+
+## License & Support
+
+- Runtime & documentation: **Veritas MCP** on Apify Store (`https://apify.com/veritas-mcp`)
+- Bug reports & feature requests: open an issue on the corresponding Actor's Apify Store `Issues` tab (`<24h` SLA).

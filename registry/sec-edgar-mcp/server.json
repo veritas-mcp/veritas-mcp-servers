@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.veritas-mcp/sec-edgar-mcp",
+  "title": "SEC EDGAR Scraper — 10-K, XBRL, Form 4 & Form D API & MCP",
+  "description": "Official SEC EDGAR filings, XBRL financials, Form 4 insider trades & Form D startup funding leads.",
+  "version": "1.0.6",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://veritas-mcp--sec-edgar-mcp.apify.actor/mcp"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/veritas-mcp/veritas-mcp-servers",
+    "source": "github",
+    "subfolder": "registry/sec-edgar-mcp"
+  },
+  "websiteUrl": "https://apify.com/veritas-mcp/sec-edgar-mcp"
+}

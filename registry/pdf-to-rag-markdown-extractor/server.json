@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.veritas-mcp/pdf-to-rag-markdown-extractor",
+  "title": "PDF to Markdown, Table & RAG Chunk Extractor — API & MCP",
+  "description": "Extract multi-column PDFs & tables into clean Markdown and token-budget RAG chunks (JSONL) via MCP.",
+  "version": "1.0.3",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://veritas-mcp--pdf-to-rag-markdown-extractor.apify.actor/mcp"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/veritas-mcp/veritas-mcp-servers",
+    "source": "github",
+    "subfolder": "registry/pdf-to-rag-markdown-extractor"
+  },
+  "websiteUrl": "https://apify.com/veritas-mcp/pdf-to-rag-markdown-extractor"
+}
