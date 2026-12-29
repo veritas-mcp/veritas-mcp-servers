@@ -3,11 +3,11 @@
   "name": "io.github.veritas-mcp/sec-edgar-mcp",
   "title": "SEC EDGAR Scraper — 10-K, XBRL, Form 4 & Form D API & MCP",
   "description": "Official SEC EDGAR filings, XBRL financials, Form 4 insider trades & Form D startup funding leads.",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://veritas-mcp--sec-edgar-mcp.apify.actor/mcp"
+      "url": "https://veritas-mcp.bypandotech.workers.dev/sec-edgar-mcp/mcp"
     }
   ],
   "repository": {

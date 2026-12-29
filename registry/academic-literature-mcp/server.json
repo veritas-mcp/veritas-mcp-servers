@@ -3,11 +3,11 @@
   "name": "io.github.veritas-mcp/academic-literature-mcp",
   "title": "PubMed, Crossref & arXiv Paper Scraper — BibTeX API & MCP",
   "description": "Search PubMed, Crossref & arXiv papers. Export BibTeX, RIS, APA 7th citations & evidence matrices.",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://veritas-mcp--academic-literature-mcp.apify.actor/mcp"
+      "url": "https://veritas-mcp.bypandotech.workers.dev/academic-literature-mcp/mcp"
     }
   ],
   "repository": {

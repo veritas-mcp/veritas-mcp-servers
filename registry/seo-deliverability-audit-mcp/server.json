@@ -3,11 +3,11 @@
   "name": "io.github.veritas-mcp/seo-deliverability-audit-mcp",
   "title": "Sitemap Extractor, Technical SEO & DMARC/SPF Checker & MCP",
   "description": "Extract sitemaps, check bulk URL status & audit RDAP, DNSSEC, MX, SPF, DMARC, DKIM & BIMI via MCP.",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://veritas-mcp--seo-deliverability-audit-mcp.apify.actor/mcp"
+      "url": "https://veritas-mcp.bypandotech.workers.dev/seo-deliverability-audit-mcp/mcp"
     }
   ],
   "repository": {

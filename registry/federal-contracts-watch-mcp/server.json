@@ -3,11 +3,11 @@
   "name": "io.github.veritas-mcp/federal-contracts-watch-mcp",
   "title": "Federal Contracts & Grants.gov Scraper & Monitor — API & MCP",
   "description": "Monitor US federal contracts (USAspending), Grants.gov & Federal Register notices with delta alerts.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://veritas-mcp--federal-contracts-watch-mcp.apify.actor/mcp"
+      "url": "https://veritas-mcp.bypandotech.workers.dev/federal-contracts-watch-mcp/mcp"
     }
   ],
   "repository": {

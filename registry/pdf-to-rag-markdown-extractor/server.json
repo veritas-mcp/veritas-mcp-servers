@@ -3,11 +3,11 @@
   "name": "io.github.veritas-mcp/pdf-to-rag-markdown-extractor",
   "title": "PDF to Markdown, Table & RAG Chunk Extractor — API & MCP",
   "description": "Extract multi-column PDFs & tables into clean Markdown and token-budget RAG chunks (JSONL) via MCP.",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://veritas-mcp--pdf-to-rag-markdown-extractor.apify.actor/mcp"
+      "url": "https://veritas-mcp.bypandotech.workers.dev/pdf-to-rag-markdown-extractor/mcp"
     }
   ],
   "repository": {
