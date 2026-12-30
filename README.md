@@ -57,6 +57,15 @@ Use any single server (or combine all 5 into one endpoint):
 
 ---
 
+## Practical Guides & Tutorials
+
+- **Claude / Cursor Financial Research**: [Zero-Hallucination SEC 10-K/10-Q Standalone Free Cash Flow & Form 4 Cluster-Buy Signals (2ms Remote MCP)](./tutorials/sec-edgar-xbrl-form4-claude-cursor-mcp.md)
+- **`n8n` Deal-Flow Automation**: [Automate Daily SEC Form D Startup Funding Leads in `n8n` (Filtering Out VC & Hedge Fund SPVs)](./tutorials/sec-form-d-startup-funding-leads-n8n.md)
+
+[![Glama SEC EDGAR MCP connector](https://glama.ai/mcp/connectors/io.github.veritas-mcp/sec-edgar-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.veritas-mcp/sec-edgar-mcp)
+
+---
+
 ## Ready-to-Import `n8n` Workflows
 
 See [`n8n-workflows/`](./n8n-workflows/README.md) for 5 pre-built scheduled/delta-watch `n8n` JSON templates (using `onlyNewItems` state deduplication so scheduled runs never re-process old records).
